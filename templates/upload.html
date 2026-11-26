@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block title %}Add clothes · AI Closet{% endblock %}
+
+{% block content %}
+
+<h1>Add a clothing item</h1>
+
+<p class="muted">
+  Upload one clothing or accessory photo.
+  AI Closet will automatically identify the item, colour and pattern.
+</p>
+
+<div class="upload-grid">
+
+  <!-- ======================================================
+       LEFT: IMAGE UPLOAD
+       ====================================================== -->
+
+  <div class="card">
+
+    <label class="drop" id="drop" for="file">
+
+      <img
+        id="preview"
+        alt="Preview of the chosen clothing image"
+        hidden
+      >
+
+      <span id="dropText">
+        Click to choose a photo
+        <br>
+        <small>
+          JPG, PNG or WEBP, up to 8 MB
+        </small>
+      </span>
+
+    </label>
+
+    <input
+      type="file"
+      id="file"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    >
+
+    <button
+      class="btn full"
+      id="analyzeBtn"
+      disabled
+    >
+      Identify with AI
+    </button>
+
+    <p
+      class="error"
+      id="err"
+      hidden
+    ></p>
+
+  </div>
+
+
+  <!-- ======================================================
+       RIGHT: AI RESULT
+       ====================================================== -->
+
+  <div
+    class="card"
+    id="result"
+    aria-live="polite"
+  >
+
+    <h3>AI Analysis</h3>
+
+    <!-- Initial state -->
+
+    <p
+      class="muted"
+      id="placeholder"
+    >
+      Choose a photo and select
+      “Identify with AI”.
+    </p>
+
+
+    <!-- Result -->
+
+    <div
+      id="resultBody"
+      hidden
+    >
+
+      <!-- ==================================================
+           AI PREDICTION
+           ================================================== -->
+
+      <div class="predict">
+
+        <span class="muted">
+          AI predicted
+        </span>
+
+        <h2
+          id="pCat"
+          class="ai-prediction"
+        >
+          —
+        </h2>
+
+        <div class="confidence-label">
+
+          <span>
+            Confidence
+          </span>
+
+          <strong id="pConf">
+            —
+          </strong>
+
+        </div>
+
+        <div class="bar">
+          <i id="pBar"></i>
+        </div>
+
+      </div>
+
+
+      <!-- ==================================================
+           ATTRIBUTES
+           ================================================== -->
+
+      <div class="ai-details">
+
+        <div class="detail-item">
+
+          <span class="muted">
+            Colour
+          </span>
+
+          <strong id="pColor">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="detail-item">
+
+          <span class="muted">
+            Pattern
+          </span>
+
+          <strong id="pPattern">
+            —
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- ==================================================
+           MODEL INFORMATION
+           ================================================== -->
+
+      <p
+        class="demo-note"
+        id="demoNote"
+        hidden
+      >
+        The trained EfficientNet-B0 model could not be loaded.
+        Please check the model configuration before saving.
+      </p>
+
+
+      <!-- ==================================================
+           MANUAL CORRECTION
+           ================================================== -->
+
+      <div class="correction">
+
+        <button
+          type="button"
+          class="btn secondary"
+          id="editBtn"
+        >
+          ✏️ Wrong prediction? Change it
+        </button>
+
+
+        <div
+          id="correctionBox"
+          hidden
+        >
+
+          <label>
+            Correct category
+
+            <select id="fCat">
+
+              {% for c in categories %}
+
+              <option value="{{ c }}">
+                {{ c }}
+              </option>
+
+              {% endfor %}
+
+            </select>
+
+          </label>
+
+          <p class="muted small">
+            Select the correct item only if the AI prediction
+            is incorrect.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- ==================================================
+           HIDDEN VALUES USED BY JAVASCRIPT
+           ================================================== -->
+
+      <input
+        type="hidden"
+        id="fColor"
+      >
+
+      <input
+        type="hidden"
+        id="fPattern"
+      >
+
+
+      <!-- ==================================================
+           SAVE
+           ================================================== -->
+
+      <button
+        class="btn full"
+        id="saveBtn"
+      >
+        ✓ Add to my wardrobe
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% endblock %}

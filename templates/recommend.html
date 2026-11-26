@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Outfit recommendations · AI Closet{% endblock %}
+{% block content %}
+<div class="between">
+  <div>
+    <h1>Outfit recommendations</h1>
+    <p>Discover combinations using clothes already saved in your wardrobe.</p>
+  </div>
+  <a class="btn" href="{{ url_for('wardrobe') }}">My wardrobe</a>
+</div>
+
+<form method="get" action="{{ url_for('recommend') }}" class="card" style="padding:20px;margin:20px 0;">
+  <h3>Personalize your suggestions</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+    <label>Occasion
+      <select name="occasion">
+        {% for v in ['Casual','College','Formal','Office','Party','Date Night','Wedding'] %}
+        <option value="{{ v }}" {% if occasion == v %}selected{% endif %}>{{ v }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Weather
+      <select name="weather">
+        {% for v in ['Any','Hot','Cold','Rainy'] %}
+        <option value="{{ v }}" {% if weather == v %}selected{% endif %}>{{ v }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Style
+      <select name="style">
+        {% for v in ['Any','Minimal','Classic','Trendy','Streetwear'] %}
+        <option value="{{ v }}" {% if style == v %}selected{% endif %}>{{ v }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button class="btn" type="submit" style="margin-top:16px;">Generate outfits</button>
+</form>
+
+{% if outfits %}
+  <div class="between"><h2>Suggested combinations</h2><span>{{ outfits|length }} outfit(s)</span></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+    {% for outfit in outfits %}
+    <article class="card" style="padding:16px;">
+      <div class="between">
+        <h3>Outfit {{ loop.index }}</h3>
+        <strong>{{ outfit.score }}/100</strong>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+        {% for item in outfit["items"] %}
+        <div>
+          <img src="{{ url_for('static', filename='uploads/' ~ item['image_path']) }}"
+               alt="{{ item['category'] }}" loading="lazy"
+               style="width:100%;height:170px;object-fit:cover;border-radius:10px;">
+          <p style="margin:6px 0 0;"><strong>{{ item['category'] }}</strong></p>
+          <small>{{ item['color'] or 'Colour not set' }} · {{ item['pattern'] or 'Pattern not set' }}</small>
+        </div>
+        {% endfor %}
+      </div>
+      <ul style="padding-left:20px;margin-bottom:0;">
+        {% for reason in outfit.reasons %}<li>{{ reason }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty card" style="padding:24px;">
+    <h3>Not enough matching clothes yet</h3>
+    <p>
+      {% if counts.values()|sum == 0 %}
+        Your wardrobe is empty. Upload clothing items first.
+      {% else %}
+        Add at least one recognizable top and bottom, or a dress. Footwear and outerwear can improve the combinations.
+      {% endif %}
+    </p>
+    <a class="btn" href="{{ url_for('upload') }}">Upload clothes</a>
+  </div>
+{% endif %}
+
+<p style="margin-top:18px;font-size:.9em;opacity:.75;">
+  Compatibility scores are preliminary rule-based estimates using saved categories,
+  colours, patterns and your selected context. They are not probabilities from a trained
+  outfit-compatibility model.
+</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Profile · AI Closet{% endblock %}
+{% block content %}
+<h1>Your profile</h1>
+<div class="card profile">
+  <div class="avatar">{{ user.name[0]|upper }}</div>
+  <dl>
+    <dt>Name</dt><dd>{{ user.name }}</dd>
+    <dt>Email</dt><dd>{{ user.email }}</dd>
+    <dt>User ID</dt><dd>{{ user.user_id }}</dd>
+    <dt>Member since</dt><dd>{{ user.created_at[:10] }}</dd>
+    <dt>Wardrobe items</dt><dd>{{ total }}</dd>
+  </dl>
+</div>
+{% endblock %}

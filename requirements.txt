@@ -1,0 +1,7 @@
+Flask==3.0.3
+Werkzeug>=3.0
+Pillow>=10.0
+numpy>=1.24
+opencv-python>=4.8
+# --- ML (Member 4). Needed for the real EfficientNet-B0 model ---
+tensorflow>=2.15

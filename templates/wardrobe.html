@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My wardrobe · AI Closet{% endblock %}
+{% block content %}
+<div class="between"><h1>My wardrobe</h1><a class="btn" href="{{ url_for('upload') }}">Add clothes</a></div>
+<div class="chips">
+  {% for c in ['All'] + categories %}<a class="chip {{ 'on' if c==active }}" href="{{ url_for('wardrobe', category=c) }}">{{ c }}</a>{% endfor %}
+</div>
+{% if items %}
+<div class="grid">
+{% for it in items %}{% set editable = true %}{% include "_item_card.html" %}{% endfor %}
+</div>
+{% else %}
+<div class="empty card"><h3>Nothing here yet</h3><p>{% if active!='All' %}You have no {{ active }} items.{% else %}Upload a photo of a clothing item to start your closet.{% endif %}</p><a class="btn" href="{{ url_for('upload') }}">Add clothes</a></div>
+{% endif %}
+{% endblock %}

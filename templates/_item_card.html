@@ -1,0 +1,25 @@
+<article class="item">
+  <img src="{{ url_for('static', filename='uploads/' ~ it.image_path) }}" alt="{{ it.category }}, {{ it.color }}" loading="lazy">
+  <div class="meta">
+    <h4>{{ it.category }}</h4>
+    <dl>
+      <dt>Colour</dt><dd>{{ it.color }}</dd>
+      <dt>Pattern</dt><dd>{{ it.pattern }}</dd>
+      <dt>File</dt><dd class="file">{{ it.image_path|display_name }}</dd>
+      {% if it.confidence is not none %}<dt>AI</dt><dd>{{ it.predicted_category }} · {{ it.confidence|round|int }}%{% if it.model_source=='demo-fallback' %} <em>(demo)</em>{% endif %}</dd>{% endif %}
+    </dl>
+    {% if editable %}
+    <details><summary>Edit or delete</summary>
+      <form method="post" action="{{ url_for('edit_item', cloth_id=it.cloth_id) }}" class="mini">
+        <select name="category" aria-label="Category">{% for c in categories %}<option {{ 'selected' if c==it.category }}>{{ c }}</option>{% endfor %}</select>
+        <select name="color" aria-label="Colour">{% for c in colors %}<option {{ 'selected' if c==it.color }}>{{ c }}</option>{% endfor %}</select>
+        <select name="pattern" aria-label="Pattern">{% for c in patterns %}<option {{ 'selected' if c==it.pattern }}>{{ c }}</option>{% endfor %}</select>
+        <button class="btn sm">Save changes</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_item', cloth_id=it.cloth_id) }}" onsubmit="return confirm('Remove this item from your wardrobe?')">
+        <button class="btn danger sm">Delete item</button>
+      </form>
+    </details>
+    {% endif %}
+  </div>
+</article>

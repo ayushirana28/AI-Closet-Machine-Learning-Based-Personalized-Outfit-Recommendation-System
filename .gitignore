@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Dataset
+dataset/myntradataset/images/
+dataset/processed/
+
+# Older model
+models/closet_efficientnet.keras
+
+# Local database
+instance/*.db
+
+# User uploaded images
+static/uploads/
+
+# Testing images
+test_images/
+
+# Environment variables
+.env
+
+# Temporary files
+.DS_Store

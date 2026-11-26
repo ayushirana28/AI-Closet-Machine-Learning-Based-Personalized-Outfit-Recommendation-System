@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>You own enough clothes. You just can't see what goes together.</h1>
+    <p>AI Closet turns the photos of your own clothes into a digital wardrobe. Upload an item, and the system recognises what it is. Outfit suggestions come next.</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('register') }}">Start your closet</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">I have an account</a>
+    </div>
+  </div>
+  <div class="hero-demo">
+    <div class="tag"><img src="{{ url_for('static', filename='sample_images/blue_jeans.jpg') }}" alt="Sample jeans"><div><b>Bottom</b><span>Blue · Plain</span><i>Confidence 94%</i></div></div>
+    <div class="tag t2"><img src="{{ url_for('static', filename='sample_images/red_tshirt.jpg') }}" alt="Sample t-shirt"><div><b>Top</b><span>Red · Plain</span><i>Confidence 94%</i></div></div>
+  </div>
+</section>
+<section class="steps">
+  <div class="step"><h3>1. Upload</h3><p>Photograph one clothing item and add it from your phone or laptop.</p></div>
+  <div class="step"><h3>2. Recognise</h3><p>An EfficientNet-B0 model predicts the category; image processing finds the colour and pattern.</p></div>
+  <div class="step"><h3>3. Store</h3><p>The item is saved in your own wardrobe. Other users never see it.</p></div>
+  <div class="step soon-card"><h3>4. Recommend</h3><p>Occasion-based outfit suggestions from your wardrobe. Planned for the next phase.</p></div>
+</section>
+{% endblock %}

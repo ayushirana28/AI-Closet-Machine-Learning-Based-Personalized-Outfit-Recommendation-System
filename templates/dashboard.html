@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · AI Closet{% endblock %}
+{% block content %}
+<h1>Hello, {{ session.name }}</h1>
+<p class="muted">{% if total %}You have {{ total }} item{{ 's' if total != 1 }} in your wardrobe.{% else %}Your wardrobe is empty. Add your first item to get started.{% endif %}</p>
+<div class="stats">
+  {% for cat, n in counts.items() %}<a class="stat" href="{{ url_for('wardrobe', category=cat) }}"><b>{{ n }}</b><span>{{ cat }}</span></a>{% endfor %}
+</div>
+<div class="row"><a class="btn" href="{{ url_for('upload') }}">Add clothes</a><a class="btn ghost" href="{{ url_for('wardrobe') }}">Open wardrobe</a></div>
+{% if recent %}
+<h2>Recently added</h2>
+<div class="grid">{% for it in recent %}{% include "_item_card.html" %}{% endfor %}</div>
+{% endif %}
+<div class="card soon-card"><h3>Outfit recommendations</h3><p>Choose an occasion and get ranked outfit combinations from your wardrobe. </p><a class="btn ghost sm" href="{{ url_for('recommend') }}">Choose an occasion</a></div>
+{% endblock %}

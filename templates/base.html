@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Closet{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="{{ url_for('home') }}"><span class="hanger">&#9906;</span> AI Closet</a>
+  <nav>
+    {% if session.user_id %}
+      <a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint=='dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('wardrobe') }}" class="{{ 'on' if request.endpoint=='wardrobe' }}">My wardrobe</a>
+      <a href="{{ url_for('upload') }}" class="{{ 'on' if request.endpoint=='upload' }}">Add clothes</a>
+      <a href="{{ url_for('recommend') }}" class="{{ 'on' if request.endpoint=='recommend' }}">Outfits</a>
+      <a href="{{ url_for('profile') }}" class="{{ 'on' if request.endpoint=='profile' }}">{{ session.name }}</a>
+      <a href="{{ url_for('logout') }}" class="btn ghost sm">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}" class="btn sm">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
