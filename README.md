@@ -87,27 +87,79 @@ Show `users` and `clothes` tables (use DB Browser for SQLite on `instance/ai_clo
 **Member 4 – ML classification** (files: `ml/classifier.py`, `ml/train.py`)
 Show the preprocessing (resize 224×224), the EfficientNet-B0 transfer-learning code with MobileNetV2 fallback, augmentation, the 4 classes, the prediction output with confidence, and (once trained) the evaluation report. Show the saved `predicted_category`/`confidence` in the database.
 
-## 6. Phase 2 progress checklist
-**Completed**
-- [x] Flask app, login/register with hashed passwords, session protection
-- [x] 7 pages: Home, Login/Register, Dashboard, Wardrobe, Upload, Outfits (placeholder), Profile
-- [x] Image upload with preview, validation (type, 8 MB limit)
-- [x] SQLite database, per-user wardrobe, add/view/edit/delete
-- [x] OpenCV dominant-colour and simple pattern detection
-- [x] Preprocessing + EfficientNet-B0 inference code, MobileNetV2 fallback option, training script
-- [x] Prediction and confidence saved with each item
+## 6. Final Project Completion Checklist
 
-**In progress**
-- [ ] Collecting and labelling the 4-class dataset (Top, Bottom, Outerwear, Footwear)
-- [ ] Training and evaluating EfficientNet-B0 (accuracy, precision, recall, F1)
-- [ ] Improving colour detection on white items and patterned clothes
+### Completed Features
 
-**Future work (planned in Phase 1, NOT built)**
-- [ ] Dresses (and accessories) category
-- [ ] Positive/negative outfit pair dataset (random + hard negatives)
-- [ ] Outfit-compatibility model and occasion-based ranking
-- [ ] Recommendation page connected to the model
-- [ ] Richer attributes (Fashionpedia), deployment, CSRF protection, MySQL option
+**1. User Authentication and Management**
+- Flask-based web application with user registration and login.
+- Secure password hashing and session-based authentication.
+- Protected user-specific pages and wardrobe data.
+- User profile management.
+
+**2. Application Interface and Navigation**
+- Seven main application sections: Home, Login/Register, Dashboard, Wardrobe, Upload, Outfit Recommendations and Profile.
+- Responsive and user-friendly interface using HTML, CSS and JavaScript.
+- Interactive dashboard for accessing wardrobe and recommendation features.
+
+**3. Image Upload and Wardrobe Management**
+- Clothing image upload with preview and file validation.
+- File type validation and 8 MB upload size limit.
+- SQLite database integration for storing user and clothing information.
+- User-specific wardrobe management with add, view, edit and delete operations.
+- Storage and retrieval of clothing images and their predicted attributes.
+
+**4. AI-Based Clothing Classification**
+- Implemented and trained an EfficientNet-B0 V2-based deep learning model.
+- Developed a multi-class clothing classification system covering 22 categories:
+  - Belt, Dress, Earrings, Flats, Formal Shoes, Handbag, Heels, Hoodie/Sweatshirt, Jacket/Blazer, Jeans, Kurti, Sandals, Saree, Shirt, Shorts, Skirt, Sneakers, Sunglasses, T-Shirt, Top, Trousers and Watch.
+- Integrated trained model inference into the Flask application.
+- Implemented prediction confidence scoring.
+- Stored clothing classification results with individual wardrobe items.
+- Integrated class mapping through `class_names.json`.
+
+**5. Clothing Attribute Extraction**
+- Implemented OpenCV-based dominant colour extraction.
+- Developed pattern detection for identifying clothing patterns.
+- Integrated attribute extraction into the clothing upload and classification workflow.
+- Enabled manual correction of predicted clothing attributes.
+
+**6. Dataset Preparation and Model Training**
+- Prepared and processed the Myntra clothing dataset.
+- Organized clothing images into the required classification categories.
+- Implemented image preprocessing and model training scripts.
+- Trained and integrated the final EfficientNet-B0 V2 model.
+- Generated training and evaluation outputs, including accuracy and loss graphs, confusion matrix, classification report and training history.
+
+**7. AI-Based Outfit Recommendation System**
+- Implemented an outfit recommendation module.
+- Integrated clothing compatibility-based outfit suggestions.
+- Incorporated occasion-based recommendations.
+- Included weather conditions and user style preferences in outfit selection.
+- Developed outfit compatibility scoring to support recommendation ranking.
+- Connected the recommendation functionality with the user's wardrobe.
+
+**8. Database and Backend Integration**
+- Integrated Flask backend with SQLite database.
+- Implemented user-specific data management.
+- Connected authentication, image uploads, classification, attribute extraction, wardrobe management and outfit recommendations.
+- Organized the application into reusable backend and machine learning modules.
+
+**9. Testing and Evaluation**
+- Tested user authentication and session management.
+- Tested clothing uploads, image validation and wardrobe operations.
+- Evaluated the trained classification model.
+- Generated classification reports, confusion matrix and training performance visualizations.
+- Tested the integration of the machine learning model with the web application.
+
+**10. Project Repository and Documentation**
+- Organized the complete project source code and supporting resources.
+- Added project documentation and dependency requirements.
+- Created a `.gitignore` file to exclude unnecessary datasets, temporary files and local uploads.
+- Uploaded the final project code and trained EfficientNet-B0 V2 model to the existing GitHub repository.
+- Maintained the existing GitHub repository link for project access.
+
+**Final Status: All planned core project implementation, machine learning integration, testing, evaluation and GitHub submission activities have been completed.**
 
 ## 7. Suggested screenshots
 - **M1:** Home page; Register page; Dashboard; Outfits placeholder page; Profile page; page on a phone-width window.
